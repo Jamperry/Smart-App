@@ -56,9 +56,11 @@
   <script>
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
+    var authorizedClientReady = false;
 
     FHIR.oauth2.ready()
       .then(function (client) {
+        authorizedClientReady = true;
         return client.patient.read().then(function (patient) {
           showPatient(patient);
           return loadObservations(client, client.patient.id);
@@ -66,7 +68,7 @@
       })
       .then(showObservations)
       .catch(function (error) {
-        if (cameBackFromAuth) showRecordError(error);
+        if (cameBackFromAuth || authorizedClientReady) showRecordError(error);
       });
 
     document.getElementById("sign-out").addEventListener("click", function (event) {
