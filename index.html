@@ -66,7 +66,7 @@
       })
       .then(showObservations)
       .catch(function (error) {
-        if (cameBackFromAuth) showError(error);
+        if (cameBackFromAuth) showRecordError(error);
       });
 
     document.getElementById("sign-out").addEventListener("click", function (event) {
@@ -268,13 +268,6 @@
       }
     }
 
-    // Finds the requested code on an Observation resource or its components.
-    // The student should see panel components match their systolic or diastolic codes.
-    function findComponent(code, components) {
-      return newest(components.filter(function (item) {
-        return ((item.code && item.code.coding) || []).some(function (coding) { return coding.code === code; });
-      }));
-    }
   </script>
 </body>
 </html>
